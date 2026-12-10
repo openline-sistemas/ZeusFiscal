@@ -27,7 +27,7 @@
 				<dependency id="SkiaSharp" version="2.88.7" />
 			</group>
 
-			<group targetFramework="net9.0">
+			<group targetFramework="net10.0">
 				<dependency id="SkiaSharp" version="2.88.7" />
 			</group>
 
@@ -54,15 +54,15 @@
 		<file src="../../CTe.Dacte.Base/bin/Release/net8.0/CTe.Dacte.Base.dll" target="lib/net8.0/CTe.Dacte.Base.dll" />
 		<file src="../../CTe.Dacte.Fast.Skia/bin/Release/net8.0/CTe.Dacte.Fast.Skia.dll" target="lib/net8.0/CTe.Dacte.Fast.Skia.dll" />
 
-		<file src="../../DFe.Classes/bin/Release/net9.0/DFe.Classes.dll" target="lib/net9.0/DFe.Classes.dll" />
-		<file src="../../DFe.Utils/bin/Release/net9.0/DFe.Utils.dll" target="lib/net9.0/DFe.Utils.dll" />
-		<file src="../../DFe.Wsdl/bin/Release/net9.0/DFe.Wsdl.dll" target="lib/net9.0/DFe.Wsdl.dll" />
-		<file src="../../CTe.Classes/bin/Release/net9.0/CTe.Classes.dll" target="lib/net9.0/CTe.Classes.dll" />
-		<file src="../../CTe.Servicos/bin/Release/net9.0/CTe.Servicos.dll" target="lib/net9.0/CTe.Servicos.dll" />
-		<file src="../../CTe.Utils/bin/Release/net9.0/CTe.Utils.dll" target="lib/net9.0/CTe.Utils.dll" />
-		<file src="../../CTe.Wsdl/bin/Release/net9.0/CTe.Wsdl.dll" target="lib/net9.0/CTe.Wsdl.dll" />
-		<file src="../../CTe.Dacte.Base/bin/Release/net9.0/CTe.Dacte.Base.dll" target="lib/net9.0/CTe.Dacte.Base.dll" />
-		<file src="../../CTe.Dacte.Fast.Skia/bin/Release/net9.0/CTe.Dacte.Fast.Skia.dll" target="lib/net9.0/CTe.Dacte.Fast.Skia.dll" />
+		<file src="../../DFe.Classes/bin/Release/net10.0/DFe.Classes.dll" target="lib/net10.0/DFe.Classes.dll" />
+		<file src="../../DFe.Utils/bin/Release/net10.0/DFe.Utils.dll" target="lib/net10.0/DFe.Utils.dll" />
+		<file src="../../DFe.Wsdl/bin/Release/net10.0/DFe.Wsdl.dll" target="lib/net10.0/DFe.Wsdl.dll" />
+		<file src="../../CTe.Classes/bin/Release/net10.0/CTe.Classes.dll" target="lib/net10.0/CTe.Classes.dll" />
+		<file src="../../CTe.Servicos/bin/Release/net10.0/CTe.Servicos.dll" target="lib/net10.0/CTe.Servicos.dll" />
+		<file src="../../CTe.Utils/bin/Release/net10.0/CTe.Utils.dll" target="lib/net10.0/CTe.Utils.dll" />
+		<file src="../../CTe.Wsdl/bin/Release/net10.0/CTe.Wsdl.dll" target="lib/net10.0/CTe.Wsdl.dll" />
+		<file src="../../CTe.Dacte.Base/bin/Release/net10.0/CTe.Dacte.Base.dll" target="lib/net10.0/CTe.Dacte.Base.dll" />
+		<file src="../../CTe.Dacte.Fast.Skia/bin/Release/net10.0/CTe.Dacte.Fast.Skia.dll" target="lib/net10.0/CTe.Dacte.Fast.Skia.dll" />
 
 		<file src="Hercules.OpenLine.NET.CTe.targets" target="build/Hercules.OpenLine.CTe.targets" />
 		<file src="../../CTe.Dacte.Base/CTe/CTeEvento.frx" target="build/CTe/CTeEvento.frx" />

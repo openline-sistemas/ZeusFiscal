@@ -27,7 +27,7 @@
 				<dependency id="SkiaSharp" version="2.88.7" />
 			</group>
 
-			<group targetFramework="net9.0">
+			<group targetFramework="net10.0">
 				<dependency id="SkiaSharp" version="2.88.7" />
 			</group>
 
@@ -54,15 +54,15 @@
 		<file src="../../MDFe.Damdfe.Base/bin/Release/net8.0/MDFe.Damdfe.Base.dll" target="lib/net8.0/MDFe.Damdfe.Base.dll" />
 		<file src="../../MDFe.Damdfe.Fast.Skia/bin/Release/net8.0/MDFe.Damdfe.Fast.Skia.dll" target="lib/net8.0/MDFe.Damdfe.Fast.Skia.dll" />
 
-		<file src="../../DFe.Classes/bin/Release/net9.0/DFe.Classes.dll" target="lib/net9.0/DFe.Classes.dll" />
-		<file src="../../DFe.Utils/bin/Release/net9.0/DFe.Utils.dll" target="lib/net9.0/DFe.Utils.dll" />
-		<file src="../../DFe.Wsdl/bin/Release/net9.0/DFe.Wsdl.dll" target="lib/net9.0/DFe.Wsdl.dll" />
-		<file src="../../MDFe.Classes/bin/Release/net9.0/MDFe.Classes.dll" target="lib/net9.0/MDFe.Classes.dll" />
-		<file src="../../MDFe.Servicos/bin/Release/net9.0/MDFe.Servicos.dll" target="lib/net9.0/MDFe.Servicos.dll" />
-		<file src="../../MDFe.Utils/bin/Release/net9.0/MDFe.Utils.dll" target="lib/net9.0/MDFe.Utils.dll" />
-		<file src="../../MDFe.Wsdl/bin/Release/net9.0/MDFe.Wsdl.dll" target="lib/net9.0/MDFe.Wsdl.dll" />
-		<file src="../../MDFe.Damdfe.Base/bin/Release/net9.0/MDFe.Damdfe.Base.dll" target="lib/net9.0/MDFe.Damdfe.Base.dll" />
-		<file src="../../MDFe.Damdfe.Fast.Skia/bin/Release/net9.0/MDFe.Damdfe.Fast.Skia.dll" target="lib/net9.0/MDFe.Damdfe.Fast.Skia.dll" />
+		<file src="../../DFe.Classes/bin/Release/net10.0/DFe.Classes.dll" target="lib/net10.0/DFe.Classes.dll" />
+		<file src="../../DFe.Utils/bin/Release/net10.0/DFe.Utils.dll" target="lib/net10.0/DFe.Utils.dll" />
+		<file src="../../DFe.Wsdl/bin/Release/net10.0/DFe.Wsdl.dll" target="lib/net10.0/DFe.Wsdl.dll" />
+		<file src="../../MDFe.Classes/bin/Release/net10.0/MDFe.Classes.dll" target="lib/net10.0/MDFe.Classes.dll" />
+		<file src="../../MDFe.Servicos/bin/Release/net10.0/MDFe.Servicos.dll" target="lib/net10.0/MDFe.Servicos.dll" />
+		<file src="../../MDFe.Utils/bin/Release/net10.0/MDFe.Utils.dll" target="lib/net10.0/MDFe.Utils.dll" />
+		<file src="../../MDFe.Wsdl/bin/Release/net10.0/MDFe.Wsdl.dll" target="lib/net10.0/MDFe.Wsdl.dll" />
+		<file src="../../MDFe.Damdfe.Base/bin/Release/net10.0/MDFe.Damdfe.Base.dll" target="lib/net10.0/MDFe.Damdfe.Base.dll" />
+		<file src="../../MDFe.Damdfe.Fast.Skia/bin/Release/net10.0/MDFe.Damdfe.Fast.Skia.dll" target="lib/net10.0/MDFe.Damdfe.Fast.Skia.dll" />
 
 		<file src="Hercules.OpenLine.NET.MDFe.targets" target="build/Hercules.OpenLine.NET.MDFe.targets" />
 		<file src="Hercules.OpenLine.NET.MDFe.targets" target="build/Hercules.Openline.NET.MDFe.targets" />
