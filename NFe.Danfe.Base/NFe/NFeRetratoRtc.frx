@@ -531,7 +531,14 @@
 		}
 		}
 
+		if (!string.IsNullOrEmpty(baseIbs) &amp;&amp; !string.IsNullOrEmpty(baseCbs) &amp;&amp; baseIbs != baseCbs)
+		{
+		t[0] = baseIbs + &quot; / &quot; + baseCbs;
+		}
+		else
+		{
 		t[0] = baseIbs ?? baseCbs ?? &quot;&quot;;
+		}
 		}
 
 		// ===== Valores comerciais (NT 2026.010 v1.10 - itens 4.8 a 4.13, regras transitorias) =====

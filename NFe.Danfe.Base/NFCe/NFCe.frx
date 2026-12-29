@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Data;
+using System.Globalization;
 using FastReport;
 using FastReport.Data;
 using FastReport.Dialog;
@@ -336,6 +337,50 @@ namespace FastReport
     {
       var vServ = ((Nullable&lt;Decimal&gt;)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ISSQNtot.vServ&quot;)) == null ? 0 : ((Nullable&lt;Decimal&gt;)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ISSQNtot.vServ&quot;));
       txtValorTotal.Text = (((Decimal)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vProd&quot;)) + vServ).ToString();
+    }
+
+    private void txtValorNota_BeforePrint(object sender, EventArgs e)
+    {
+      var total = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total&quot;) as global::NFe.Classes.Informacoes.Total.total;
+      if (total != null &amp;&amp; total.vNFTot.HasValue &amp;&amp; total.vNFTot.Value &gt; 0)
+      {
+        Text46.Text = total.vNFTot.Value.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
+        return;
+      }
+
+      Text46.Text = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vNF&quot;).ToString();
+    }
+
+    private void cbTributosRtc_BeforePrint(object sender, EventArgs e)
+    {
+      var total = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total&quot;) as global::NFe.Classes.Informacoes.Total.total;
+      if (total == null || (total.IBSCBSTot == null &amp;&amp; total.ISTot == null))
+      {
+        cbTributosRtc.Visible = false;
+        return;
+      }
+
+      var texto = string.Empty;
+      if (total.IBSCBSTot != null)
+      {
+        var valorIbs = total.IBSCBSTot.gIBS == null ? 0M : total.IBSCBSTot.gIBS.vIBS;
+        var valorCbs = total.IBSCBSTot.gCBS == null ? 0M : total.IBSCBSTot.gCBS.vCBS;
+        texto = &quot;IBS &quot; + valorIbs.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;))
+          + &quot;  CBS &quot; + valorCbs.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
+      }
+
+      if (total.ISTot != null)
+      {
+        texto += &quot;  IS &quot; + total.ISTot.vIS.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
+      }
+
+      if (total.vNFTot.HasValue &amp;&amp; total.vNFTot.Value &gt; 0)
+      {
+        texto += &quot;  TOTAL NOTA &quot; + total.vNFTot.Value.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
+      }
+
+      txtTributosRtc.Text = texto;
+      cbTributosRtc.Visible = true;
     }
 
     private void dbPagamento_BeforePrint(object sender, EventArgs e)
@@ -1037,11 +1082,14 @@ namespace FastReport
           <TextObject Name="Text43" Width="124.74" Height="12.1" Text="Desconto R$" VertAlign="Center" WordWrap="false" Font="Ubuntu Condensed, 8pt"/>
           <TextObject Name="Text44" Left="143.64" Width="120.96" Height="12.1" Text="[NFCe.NFe.infNFe.total.ICMSTot.vDesc]" HorzAlign="Right" VertAlign="Center" Font="Ubuntu Condensed, 8pt"/>
           <TextObject Name="Text45" Top="12.45" Width="124.74" Height="18.9" Text="Valor a Pagar R$" VertAlign="Center" WordWrap="false" Font="Ubuntu Condensed, 12pt, style=Bold"/>
-          <TextObject Name="Text46" Left="143.64" Top="12.45" Width="120.96" Height="18.9" Text="[NFCe.NFe.infNFe.total.ICMSTot.vNF]" HorzAlign="Right" VertAlign="Center" Font="Ubuntu Condensed, 12pt, style=Bold"/>
+          <TextObject Name="Text46" Left="143.64" Top="12.45" Width="120.96" Height="18.9" BeforePrintEvent="txtValorNota_BeforePrint" Text="[NFCe.NFe.infNFe.total.ICMSTot.vNF]" HorzAlign="Right" VertAlign="Center" Font="Ubuntu Condensed, 12pt, style=Bold"/>
           <ChildBand Name="Child2" Top="435.17" Width="264.6" Height="12.1">
             <TextObject Name="Text18" Width="124.74" Height="12.1" Text="FORMA PAGAMENTO" VertAlign="Center" WordWrap="false" Font="Ubuntu Condensed, 8pt"/>
             <TextObject Name="Text20" Left="155.58" Width="109.62" Height="12.1" Text="VALOR PAGO R$" HorzAlign="Right" VertAlign="Center" WordWrap="false" Font="Ubuntu Condensed, 8pt"/>
           </ChildBand>
+        </ChildBand>
+        <ChildBand Name="cbTributosRtc" Top="434.39" Width="264.6" Height="12.1" BeforePrintEvent="cbTributosRtc_BeforePrint">
+          <TextObject Name="txtTributosRtc" Left="2" Width="260.6" Height="12.1" CanGrow="true" CanShrink="true" Font="Ubuntu Condensed, 7pt"/>
         </ChildBand>
       </GroupFooterBand>
     </GroupHeaderBand>
