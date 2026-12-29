@@ -330,33 +330,58 @@ namespace FastReport
 
     private void cbDesconto_BeforePrint(object sender, EventArgs e)
     {
-      cbDesconto.Visible = ((Decimal)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vDesc&quot;)) &gt; 0;
+      var bandaDesconto = sender as ChildBand;
+      if (bandaDesconto == null)
+      {
+        return;
+      }
+
+      bandaDesconto.Visible = ((Decimal)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vDesc&quot;)) &gt; 0;
     }
 
     private void txtValorTotal_BeforePrint(object sender, EventArgs e)
     {
+      var textoValorTotal = sender as TextObject;
+      if (textoValorTotal == null)
+      {
+        return;
+      }
+
       var vServ = ((Nullable&lt;Decimal&gt;)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ISSQNtot.vServ&quot;)) == null ? 0 : ((Nullable&lt;Decimal&gt;)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ISSQNtot.vServ&quot;));
-      txtValorTotal.Text = (((Decimal)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vProd&quot;)) + vServ).ToString();
+      textoValorTotal.Text = (((Decimal)Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vProd&quot;)) + vServ).ToString();
     }
 
     private void txtValorNota_BeforePrint(object sender, EventArgs e)
     {
-      var total = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total&quot;) as global::NFe.Classes.Informacoes.Total.total;
-      if (total != null &amp;&amp; total.vNFTot.HasValue &amp;&amp; total.vNFTot.Value &gt; 0)
+      var textoValorNota = sender as TextObject;
+      if (textoValorNota == null)
       {
-        Text46.Text = total.vNFTot.Value.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
         return;
       }
 
-      Text46.Text = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vNF&quot;).ToString();
+      var total = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total&quot;) as global::NFe.Classes.Informacoes.Total.total;
+      if (total != null &amp;&amp; total.vNFTot.HasValue &amp;&amp; total.vNFTot.Value &gt; 0)
+      {
+        textoValorNota.Text = total.vNFTot.Value.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
+        return;
+      }
+
+      textoValorNota.Text = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total.ICMSTot.vNF&quot;).ToString();
     }
 
     private void cbTributosRtc_BeforePrint(object sender, EventArgs e)
     {
+      var bandaTributosRtc = sender as ChildBand;
+      var textoTributosRtc = Report.FindObject(&quot;txtTributosRtc&quot;) as TextObject;
+      if (bandaTributosRtc == null || textoTributosRtc == null)
+      {
+        return;
+      }
+
       var total = Report.GetColumnValue(&quot;NFCe.NFe.infNFe.total&quot;) as global::NFe.Classes.Informacoes.Total.total;
       if (total == null || (total.IBSCBSTot == null &amp;&amp; total.ISTot == null))
       {
-        cbTributosRtc.Visible = false;
+        bandaTributosRtc.Visible = false;
         return;
       }
 
@@ -379,8 +404,8 @@ namespace FastReport
         texto += &quot;  TOTAL NOTA &quot; + total.vNFTot.Value.ToString(&quot;N2&quot;, CultureInfo.GetCultureInfo(&quot;pt-BR&quot;));
       }
 
-      txtTributosRtc.Text = texto;
-      cbTributosRtc.Visible = true;
+      textoTributosRtc.Text = texto;
+      bandaTributosRtc.Visible = true;
     }
 
     private void dbPagamento_BeforePrint(object sender, EventArgs e)

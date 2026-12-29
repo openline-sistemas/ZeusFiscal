@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
     <metadata>
         <id>Hercules.Openline.NET.NFe.NFCe</id>
-        <version>1.4.0</version>
+        <version>1.4.1</version>
         <title>Hercules.NET Openline NF-e e NFC-e</title>
         <authors>Hercules.NET</authors>
         <owners>Hercules.NET</owners>
@@ -10,7 +10,7 @@
         <iconUrl>https://avatars.githubusercontent.com/u/165974473</iconUrl>
         <requireLicenseAcceptance>false</requireLicenseAcceptance>
         <description>Biblioteca para geração de nf-e e nfc-e.</description>
-				<releaseNotes>RTC NT 2026.010 v1.10 nos layouts DANFE e DANFCE; sincronizado com upstream 2026.12.14.1641 e PRs 229 e 235.</releaseNotes>
+				<releaseNotes>Corrige compilação FastReport do NFCe.frx e mantém RTC NT 2026.010 v1.10; sincronizado com upstream 2026.12.14.1641 e PRs 229 e 235.</releaseNotes>
         <copyright>Hercules.NET</copyright>
         <language>pt-BR</language>
         <tags>nfc-e nf-e nfce nfe</tags>
